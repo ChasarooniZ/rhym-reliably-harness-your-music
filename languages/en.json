@@ -41,6 +41,12 @@
           "name": "Track Title Duration (s)",
           "hint": "How long in seconds to display the track title (Default is 8)"
         }
+      },
+      "turn-cue": {
+        "enabled": {
+          "name": "Turn Cue - Enable",
+          "hint": "When enabled adds a new configuration option to actors to set a SFX to be played when their turn starts in combat"
+        }
       }
     },
     "menu": {
@@ -51,6 +57,9 @@
       },
       "combat": {
         "title": "Pick Combat Music"
+      },
+      "turn-cue": {
+        "title": "『Rhym』 Turn Cue Config ({name})"
       }
     },
     "controls": {

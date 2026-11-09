@@ -1,5 +1,6 @@
 import { combatDialog } from "./combatDialog.js";
 import { localize, startPlaylistStopOthers } from "./lib/helper.js";
+import { setupTurnCue } from "./lib/turnCue.js";
 import { MODULE_ID } from "./misc.js";
 import { moodDialog } from "./moodDialog.js";
 import { trackTitleAnimation } from "./trackTitle.js";
@@ -22,7 +23,7 @@ Hooks.once("init", async function () {
         items: [
           {
             paragraph: localize(
-              "controls.music.toolclip.items.description.paragraph"
+              "controls.music.toolclip.items.description.paragraph",
             ),
           },
         ],
@@ -52,13 +53,13 @@ Hooks.once("ready", async function () {
           {
             playlistName: game.settings.get(
               MODULE_ID,
-              "combat-victory.playlist"
+              "combat-victory.playlist",
             ),
-          }
+          },
         );
         const duration = game.settings.get(
           MODULE_ID,
-          "combat-victory.duration"
+          "combat-victory.duration",
         );
         if (duration !== 0) {
           setTimeout(
@@ -66,7 +67,7 @@ Hooks.once("ready", async function () {
               await startPlaylistStopOthers([
                 game.settings.get(MODULE_ID, "combat-prefix"),
               ]),
-            duration * 1000
+            duration * 1000,
           );
         }
       }
@@ -74,16 +75,16 @@ Hooks.once("ready", async function () {
     }
   });
 
-  Hooks.on('updatePlaylist', (playlist, update, _info, _playerID) => {
+  Hooks.on("updatePlaylist", (playlist, update, _info, _playerID) => {
     if (!game.user.isGM) return;
-    const newSongID = update?.sounds?.find(s => s.playing)?._id;
+    const newSongID = update?.sounds?.find((s) => s.playing)?._id;
     if (newSongID) {
       // return true;
       if (playlist.getFlag(MODULE_ID, "show-track-title")) {
-        trackTitleAnimation(playlist.sounds.get(newSongID)?.name)
+        trackTitleAnimation(playlist.sounds.get(newSongID)?.name);
       }
     }
-  })
+  });
 
   Hooks.on("renderPlaylistConfig", (app, html, data) => {
     const playlist = data.document;
@@ -94,19 +95,22 @@ Hooks.once("ready", async function () {
         <label data-tooltip="${game.i18n.localize(`${MODULE_ID}.playlist-config.show-track-title.hint`)}">${game.i18n.localize(`${MODULE_ID}.playlist-config.show-track-title.name`)} <sup>rhym</sup></label>
         <input type="checkbox" name="showTrackTitle" ${showTrackTitle ? "checked" : ""}>
       </div>
-    `
+    `;
     fadeRow.after(modifications);
-    $(html).find('input[name="showTrackTitle"]').on('change', function () {
-      const enabled = $(this).is(':checked');
-      playlist.setFlag(MODULE_ID, "show-track-title", enabled)
-    })
-  })
-});
+    $(html)
+      .find('input[name="showTrackTitle"]')
+      .on("change", function () {
+        const enabled = $(this).is(":checked");
+        playlist.setFlag(MODULE_ID, "show-track-title", enabled);
+      });
+  });
 
+  setupTurnCue(game.settings.get(MODULE_ID, "turn-cue.enabled"));
+});
 
 export async function contextualMusicDialog() {
   if (game?.combat) {
-    combatDialog({ playPrep: true })
+    combatDialog({ playPrep: true });
   } else {
     moodDialog();
   }

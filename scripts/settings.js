@@ -1,4 +1,5 @@
 import { combatDialog } from "./combatDialog.js";
+import { setupTurnCue } from "./lib/turnCue.js";
 import { MODULE_ID } from "./misc.js";
 import { contextualMusicDialog } from "./module.js";
 import { moodDialog } from "./moodDialog.js";
@@ -42,10 +43,10 @@ Hooks.on("init", () => {
 
   game.settings.register(MODULE_ID, "combat-victory.enabled", {
     name: game.i18n.localize(
-      "rhym.module-settings.combat-victory.enabled.name"
+      "rhym.module-settings.combat-victory.enabled.name",
     ),
     hint: game.i18n.localize(
-      "rhym.module-settings.combat-victory.enabled.hint"
+      "rhym.module-settings.combat-victory.enabled.hint",
     ),
     scope: "world",
     config: true,
@@ -55,10 +56,10 @@ Hooks.on("init", () => {
 
   game.settings.register(MODULE_ID, "combat-victory.playlist", {
     name: game.i18n.localize(
-      "rhym.module-settings.combat-victory.playlist.name"
+      "rhym.module-settings.combat-victory.playlist.name",
     ),
     hint: game.i18n.localize(
-      "rhym.module-settings.combat-victory.playlist.hint"
+      "rhym.module-settings.combat-victory.playlist.hint",
     ),
     scope: "world",
     config: true,
@@ -68,10 +69,10 @@ Hooks.on("init", () => {
 
   game.settings.register(MODULE_ID, "combat-victory.duration", {
     name: game.i18n.localize(
-      "rhym.module-settings.combat-victory.duration.name"
+      "rhym.module-settings.combat-victory.duration.name",
     ),
     hint: game.i18n.localize(
-      "rhym.module-settings.combat-victory.duration.hint"
+      "rhym.module-settings.combat-victory.duration.hint",
     ),
     scope: "world",
     config: true,
@@ -102,13 +103,21 @@ Hooks.on("init", () => {
     type: Object,
   });
 
+  game.settings.register(MODULE_ID, "turn-cue.enabled", {
+    name: game.i18n.localize("rhym.module-settings.turn-cue.enabled.name"),
+    hint: game.i18n.localize("rhym.module-settings.turn-cue.enabled.hint"),
+    scope: "world",
+    config: true,
+    default: true,
+    type: Boolean,
+    onChange: (value) => {
+      setupTurnCue(value);
+    },
+  });
+
   game.settings.register(MODULE_ID, "track-title.size", {
-    name: game.i18n.localize(
-      "rhym.module-settings.track-title.size.name"
-    ),
-    hint: game.i18n.localize(
-      "rhym.module-settings.track-title.size.hint"
-    ),
+    name: game.i18n.localize("rhym.module-settings.track-title.size.name"),
+    hint: game.i18n.localize("rhym.module-settings.track-title.size.hint"),
     scope: "world",
     config: true,
     range: {
@@ -121,12 +130,8 @@ Hooks.on("init", () => {
   });
 
   game.settings.register(MODULE_ID, "track-title.duration", {
-    name: game.i18n.localize(
-      "rhym.module-settings.track-title.duration.name"
-    ),
-    hint: game.i18n.localize(
-      "rhym.module-settings.track-title.duration.hint"
-    ),
+    name: game.i18n.localize("rhym.module-settings.track-title.duration.name"),
+    hint: game.i18n.localize("rhym.module-settings.track-title.duration.hint"),
     scope: "world",
     config: true,
     range: {
@@ -137,8 +142,6 @@ Hooks.on("init", () => {
     default: 6,
     type: Number,
   });
-
-
 
   //Keybind
 
@@ -161,8 +164,7 @@ Hooks.on("init", () => {
   game.keybindings.register(MODULE_ID, "combat-dialog", {
     name: game.i18n.localize(`${MODULE_ID}.controls.combat.name`),
     hint: game.i18n.localize(`${MODULE_ID}.controls.combat.hint`),
-    editable: [
-    ],
+    editable: [],
     onDown: (context) => {
       combatDialog();
     },
@@ -174,8 +176,7 @@ Hooks.on("init", () => {
   game.keybindings.register(MODULE_ID, "mood-dialog", {
     name: game.i18n.localize(`${MODULE_ID}.controls.mood.name`),
     hint: game.i18n.localize(`${MODULE_ID}.controls.mood.hint`),
-    editable: [
-    ],
+    editable: [],
     onDown: (context) => {
       moodDialog();
     },

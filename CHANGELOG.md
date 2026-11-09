@@ -1,3 +1,11 @@
+## Unreleased
+
+## 0.7.0
+
+- **New**
+  - `Turn Cue` (💡 @TheTenk)
+    - Adds a Cue when a particular actor's turn starts, configure in the actor's header bar
+
 ## 0.6.2
 
 - `New`
