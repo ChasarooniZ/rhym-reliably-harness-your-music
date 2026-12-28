@@ -41,6 +41,12 @@
           "name": "Czas trwania wyświetlania tytułu utworu (w sekundach)",
           "hint": "Ile sekund ma trwać wyświetlanie tytułu utworu (domyślnie 8)"
         }
+      },
+      "turn-cue": {
+        "enabled": {
+          "name": "Sygnał rozpoczęcia tury – włącz",
+          "hint": "Dodaje do ustawień aktora opcję wyboru efektu dźwiękowego odtwarzanego na początku jego tury w walce."
+        }
       }
     },
     "menu": {
@@ -51,6 +57,9 @@
       },
       "combat": {
         "title": "Wybierz muzykę do walki"
+      },
+      "turn-cue": {
+        "title": "『Rhym』 Ustawienia sygnału rozpoczęcia tury ({name})"
       }
     },
     "controls": {
